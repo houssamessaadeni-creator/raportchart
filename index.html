@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charte de Projet Professionnelle</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Styles spécifiques pour l'impression */
+        @media print {
+            .no-print { display: none !important; }
+            body { background-color: white !important; padding: 0 !important; }
+            .container-main { 
+                max-width: 100% !important; 
+                border: none !important; 
+                box-shadow: none !important; 
+                margin: 0 !important;
+            }
+            textarea { border: none !important; resize: none !important; }
+            .section-box { break-inside: avoid; } /* Évite de couper une section en deux entre deux pages */
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 2.5rem;
+            resize: vertical;
+            background: transparent;
+            border: none;
+            outline: none;
+            padding: 0.5rem;
+            line-height: 1.5;
+            display: block;
+        }
+
+        .header-cell {
+            background-color: #f3f4f6;
+            font-weight: 600;
+            color: #374151;
+            padding: 0.6rem 1rem;
+            border: 1px solid #d1d5db;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+        }
+
+        .content-cell {
+            border: 1px solid #d1d5db;
+            background-color: white;
+        }
+
+        .instruction-banner {
+            background-color: #fef3c7;
+            border: 1px solid #f59e0b;
+            color: #92400e;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 0.5rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-4 md:p-8 font-sans text-gray-900">
+
+    <div class="max-w-5xl mx-auto container-main bg-white shadow-2xl rounded-lg overflow-hidden border border-gray-200">
+        
+        <!-- Barre d'outils (Ne sera pas imprimée) -->
+        <div class="bg-slate-800 text-white p-6 flex flex-col md:flex-row justify-between items-center no-print gap-4">
+            <div>
+                <h1 class="text-2xl font-bold uppercase tracking-wide">Fiche de Définition de Projet</h1>
+                <p class="text-slate-400 text-xs mt-1">Saisissez vos données, puis imprimez en PDF.</p>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="handlePrint()" class="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-lg font-bold transition flex items-center shadow-lg">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                    EXPORTER / IMPRIMER
+                </button>
+            </div>
+        </div>
+
+        <div id="print-error" class="hidden no-print p-4 bg-red-100 text-red-700 border-l-4 border-red-500 m-6">
+            L'impression est bloquée par l'aperçu. <strong>Action requise :</strong> Copiez le code, enregistrez-le dans un fichier <code>projet.html</code> sur votre PC et ouvrez-le avec Chrome ou Edge.
+        </div>
+
+        <div class="p-6 space-y-4">
+            
+            <!-- Section 1: Informations Générales -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-0 border-collapse section-box">
+                <div class="header-cell md:col-span-1">Nom du Projet</div>
+                <div class="content-cell md:col-span-2"><textarea placeholder="Nom du projet..."></textarea></div>
+                <div class="header-cell md:col-span-1">Code Projet</div>
+                <div class="content-cell"><textarea placeholder="CODE-2024"></textarea></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-0 border-collapse section-box">
+                <div class="header-cell">Date de Début</div>
+                <div class="content-cell"><textarea placeholder="JJ/MM/AAAA"></textarea></div>
+                <div class="header-cell">Date de Fin</div>
+                <div class="content-cell"><textarea placeholder="JJ/MM/AAAA"></textarea></div>
+            </div>
+
+            <!-- Section 2: Organisation -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 section-box">
+                <div class="space-y-0">
+                    <div class="header-cell rounded-t">Sponsor</div>
+                    <div class="content-cell"><textarea placeholder="Nom du Sponsor..."></textarea></div>
+                    <div class="header-cell">Chef de Projet</div>
+                    <div class="content-cell"><textarea placeholder="Responsable principal..."></textarea></div>
+                    <div class="header-cell">Support</div>
+                    <div class="content-cell rounded-b"><textarea placeholder="Équipes support..."></textarea></div>
+                </div>
+                <div class="flex flex-col h-full">
+                    <div class="header-cell rounded-t text-center">Membres de l'équipe</div>
+                    <div class="content-cell flex-grow rounded-b"><textarea class="h-full min-h-[150px]" placeholder="• Nom (Rôle)&#10;• Nom (Rôle)..."></textarea></div>
+                </div>
+            </div>
+
+            <!-- Section 3: Objectifs et Contenu -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 section-box">
+                <div>
+                    <div class="header-cell rounded-t">Buts et Objectifs</div>
+                    <div class="content-cell rounded-b border-t-0">
+                        <textarea rows="6" placeholder="Quels sont les résultats attendus ?"></textarea>
+                    </div>
+                </div>
+                <div>
+                    <div class="header-cell rounded-t">Contenu / Périmètre</div>
+                    <div class="content-cell rounded-b border-t-0">
+                        <textarea rows="6" placeholder="Ce qui est inclus et exclu du projet..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Approche -->
+            <div class="section-box">
+                <div class="header-cell rounded-t">Approche</div>
+                <div class="content-cell rounded-b">
+                    <textarea rows="4" placeholder="Méthodologie, étapes clés..."></textarea>
+                </div>
+            </div>
+
+            <!-- Section 5: Jalons et Dépendances -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 section-box">
+                <div>
+                    <div class="header-cell rounded-t">Jalons</div>
+                    <div class="content-cell rounded-b">
+                        <textarea rows="5" placeholder="Dates clés et livrables intermédiaires..."></textarea>
+                    </div>
+                </div>
+                <div>
+                    <div class="header-cell rounded-t">Dépendances</div>
+                    <div class="content-cell rounded-b">
+                        <textarea rows="5" placeholder="Facteurs externes nécessaires..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 6: Livrables et Critères -->
+            <div class="section-box overflow-hidden border border-gray-300 rounded-lg">
+                <div class="grid grid-cols-2 bg-gray-200 font-bold border-b border-gray-300">
+                    <div class="p-2 border-r border-gray-300 text-sm uppercase">Livrable</div>
+                    <div class="p-2 text-center text-sm uppercase">Critère de parachèvement</div>
+                </div>
+                <!-- Lignes de livrables -->
+                <div class="grid grid-cols-2 border-b border-gray-300">
+                    <div class="content-cell border-none border-r border-gray-300"><textarea placeholder="Livrable 1"></textarea></div>
+                    <div class="content-cell border-none"><textarea placeholder="Condition de succès"></textarea></div>
+                </div>
+                <div class="grid grid-cols-2">
+                    <div class="content-cell border-none border-r border-gray-300"><textarea placeholder="Livrable 2"></textarea></div>
+                    <div class="content-cell border-none"><textarea placeholder="Condition de succès"></textarea></div>
+                </div>
+            </div>
+
+            <!-- Section 7: Hypothèses et Risques -->
+            <div class="space-y-4 section-box">
+                <div>
+                    <div class="header-cell rounded-t">Hypothèses</div>
+                    <div class="content-cell rounded-b">
+                        <textarea rows="3" placeholder="Ex: Disponibilité des ressources..."></textarea>
+                    </div>
+                </div>
+                <div>
+                    <div class="header-cell rounded-t bg-red-50 text-red-800">Risques potentiels</div>
+                    <div class="content-cell rounded-b border-red-200">
+                        <textarea rows="3" placeholder="Obstacles identifiés..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 8: Signatures -->
+            <div class="mt-8 border-t-2 border-gray-200 pt-6 section-box">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-4">
+                        <div class="border-b border-gray-400 pb-1">
+                            <span class="text-xs font-bold text-gray-400">SIGNATURE SPONSOR</span>
+                        </div>
+                        <div class="flex justify-between items-end">
+                            <span class="text-sm">Nom : __________________</span>
+                            <span class="text-sm">Date : __/__/20__</span>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="border-b border-gray-400 pb-1">
+                            <span class="text-xs font-bold text-gray-400">SIGNATURE CHEF DE PROJET</span>
+                        </div>
+                        <div class="flex justify-between items-end">
+                            <span class="text-sm">Nom : __________________</span>
+                            <span class="text-sm">Date : __/__/20__</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fonction d'impression avec gestion d'erreur pour l'iframe
+        function handlePrint() {
+            try {
+                window.print();
+            } catch (e) {
+                document.getElementById('print-error').classList.remove('hidden');
+            }
+        }
+
+        // Auto-ajustement de la hauteur des champs lors de la saisie
+        const textareas = document.querySelectorAll('textarea');
+        textareas.forEach(textarea => {
+            textarea.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = (this.scrollHeight) + 'px';
+            });
+        });
+    </script>
+</body>
+</html>
+
